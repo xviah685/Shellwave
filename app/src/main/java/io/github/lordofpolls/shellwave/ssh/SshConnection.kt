@@ -476,7 +476,13 @@ open class SshConnection(
 
     private fun vibrateForBell() {
         val vibrator =
-            context.getSystemService(VibratorManager::class.java)?.defaultVibrator ?: return
+          if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        context.getSystemService(VibratorManager::class.java)?.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        context.getSystemService(android.os.Vibrator::class.java)
+    } ?: return
+
         vibrator.vibrate(
             VibrationEffect.createOneShot(
                 BELL_VIBRATION_MS,
