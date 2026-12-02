@@ -627,9 +627,10 @@ class MainActivity : FragmentActivity() {
                 // call. Light rather than dark is immaterial: harmonization reads only the hue,
                 // which both variants of a dynamic scheme share.
                 LaunchedEffect(Unit) {
-                    sessionManager.setDynamicAccent(dynamicLightColorScheme(this@MainActivity).primary.toArgb())
-                }
-
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        sessionManager.setDynamicAccent(dynamicLightColorScheme(this@MainActivity).primary.toArgb())
+    }
+}
                 // Unlike terminalProfile this is also applied as it changes:
                 // SessionManager.attemptConnect only covers new and reconnecting sessions, so a
                 // Settings edit would otherwise never reach one already running.
