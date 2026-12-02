@@ -144,13 +144,18 @@ fun ShellwaveTheme(
     colourTheme: ColourTheme = ColourTheme.DYNAMIC,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = when (colourTheme) {
-        ColourTheme.DYNAMIC -> {
+  val colorScheme = when (colourTheme) {
+    ColourTheme.DYNAMIC -> {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        } else {
+            if (darkTheme) SchematicDarkColors else SchematicLightColors
         }
+    }
 
-        ColourTheme.SCHEMATIC -> if (darkTheme) SchematicDarkColors else SchematicLightColors
+    ColourTheme.SCHEMATIC -> if (darkTheme) SchematicDarkColors else SchematicLightColors
+
         ColourTheme.NOTHING -> if (darkTheme) NothingDarkColors else NothingLightColors
     }
 
