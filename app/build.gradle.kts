@@ -77,7 +77,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.lordofpolls.shellwave"
-        minSdk = 31
+        minSdk = 30
         targetSdk = 37
         versionCode = 11100
         versionName = "1.11.0"
